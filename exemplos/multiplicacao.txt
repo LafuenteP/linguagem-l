@@ -1,0 +1,18 @@
+# Y = X1 * X2
+# Z2 fica sempre 1 e serve de GOTO incondicional
+# Z1 guarda quanto foi tirado de X2, para devolver depois
+Z2 <- Z2 + 1
+A: IF X1 != 0 GOTO B
+IF Z2 != 0 GOTO E
+B: X1 <- X1 - 1
+C: IF X2 != 0 GOTO D
+IF Z2 != 0 GOTO F
+D: X2 <- X2 - 1
+Y <- Y + 1
+Z1 <- Z1 + 1
+IF Z2 != 0 GOTO C
+F: IF Z1 != 0 GOTO G
+IF Z2 != 0 GOTO A
+G: Z1 <- Z1 - 1
+X2 <- X2 + 1
+IF Z2 != 0 GOTO F
