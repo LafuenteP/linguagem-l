@@ -93,6 +93,8 @@ Como a linguagem não tem GOTO sem condição, os exemplos usam uma variável Z 
 | `exemplos/multiplicacao.txt` | X1 × X2 | `python l.py exemplos/multiplicacao.txt 2 3` | `Y=6` |
 | `exemplos/multiplicacao.txt` | X1 × X2 | `python l.py exemplos/multiplicacao.txt 5 0` | `Y=0` |
 | `exemplos/teste_rotulo_repetido.txt` | testa o GOTO com dois rótulos iguais | `python l.py exemplos/teste_rotulo_repetido.txt 2` | `Y=2` |
+| `exemplos/monus.txt` | X1 ∸ X2 (dá 0 se X2 > X1) | `python l.py exemplos/monus.txt 3 5` | `Y=0` |
+| `exemplos/fatorial.txt` | X1! | `python l.py exemplos/fatorial.txt 4` | `Y=24` |
 
 A soma passa X1 para Y, uma unidade por vez, e depois faz o mesmo com X2.
 
