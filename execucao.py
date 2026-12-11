@@ -34,7 +34,7 @@ def executar(programa, entradas, verbose=False):
 
     rotulos = {}
     for indice, comando in enumerate(programa):
-        if comando["rotulo"] is not None:
+        if comando["rotulo"] is not None and comando["rotulo"] not in rotulos:
             rotulos[comando["rotulo"]] = indice
 
     if verbose:
@@ -62,7 +62,7 @@ def executar(programa, entradas, verbose=False):
                 destino = comando["destino"]
                 if destino not in rotulos:
                     if verbose:
-                        print(f"passo{passo} | linha {comando['linha']} | {formatainstrucao(comando)} | {formatavariaveis(variaveis)} (fim: rotulo {destino} nao existe)")
+                        print(f"passo {passo} | linha {comando['linha']} | {formatainstrucao(comando)} | {formatavariaveis(variaveis)} (fim: rotulo {destino} nao existe)")
                     break
                 pc = rotulos[destino]
             else:
