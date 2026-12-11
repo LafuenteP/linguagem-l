@@ -1,0 +1,43 @@
+# Y = X1! (fatorial)
+# ideia: Y comeca em 1 e, enquanto X1 nao for 0, faz Y = Y * X1 e tira 1 de X1
+# Z9 fica sempre 1 e serve de GOTO incondicional
+# Z1 guarda o valor antigo de Y durante a multiplicacao
+# Z2 guarda quanto foi tirado de X1, para devolver depois
+
+Z9 <- Z9 + 1
+Y <- Y + 1
+
+# laco principal: para quando X1 chegar a 0
+A: IF X1 != 0 GOTO B
+IF Z9 != 0 GOTO E
+
+# passa Y para Z1 (Y fica 0)
+B: IF Y != 0 GOTO C
+IF Z9 != 0 GOTO D
+C: Y <- Y - 1
+Z1 <- Z1 + 1
+IF Z9 != 0 GOTO B
+
+# Y = Z1 * X1: soma X1 em Y, Z1 vezes
+D: IF Z1 != 0 GOTO F
+IF Z9 != 0 GOTO K
+F: Z1 <- Z1 - 1
+
+# soma X1 em Y, guardando em Z2 o que foi tirado de X1
+G: IF X1 != 0 GOTO H
+IF Z9 != 0 GOTO I
+H: X1 <- X1 - 1
+Y <- Y + 1
+Z2 <- Z2 + 1
+IF Z9 != 0 GOTO G
+
+# devolve para X1 o que estava em Z2
+I: IF Z2 != 0 GOTO J
+IF Z9 != 0 GOTO D
+J: Z2 <- Z2 - 1
+X1 <- X1 + 1
+IF Z9 != 0 GOTO I
+
+# tira 1 de X1 e volta para o laco principal
+K: X1 <- X1 - 1
+IF Z9 != 0 GOTO A
