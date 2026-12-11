@@ -9,8 +9,8 @@ def executar(programa, entradas, verbose=False):
 
     rotulos = {}
     for indice, comando in enumerate(programa):
-        if comando["rotulo"] is not None:
-            rotulos[comando["rotulo"]] = indice
+            if comando["rotulo"] is not None and comando["rotulo"] not in rotulos:
+                rotulos[comando["rotulo"]] = indice
 
     pc = 0
     while pc < len(programa):
