@@ -1,6 +1,9 @@
+#Relevantes
+
 # Y = X1 * X2
 # Z2 fica sempre 1 e serve de GOTO incondicional
 # Z1 guarda quanto foi tirado de X2, para devolver depois
+
 Z2 <- Z2 + 1
 A: IF X1 != 0 GOTO B
 IF Z2 != 0 GOTO E
